@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* Class-based dark mode toggle (driven by ThemeProvider adding/removing `.dark`
+   on <html>), instead of Tailwind v4's default prefers-color-scheme variant. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-body: "Almarai", sans-serif;
+  --font-display: "Changa", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+
+  --color-navy-500: #334155;
+  --color-navy-700: #1e293b;
+  --color-navy-900: #0f172a;
+}
+
+:root {
+  color-scheme: light;
+  --surface-bg: #f8f9fc;
+  --surface-card: #ffffff;
+  --surface-text: #1e293b;
+  --surface-muted: #64748b;
+  --surface-border: rgba(30, 41, 59, 0.08);
+  --surface-nav: rgba(248, 249, 252, 0.75);
+  --surface-dot: rgba(30, 41, 59, 0.06);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-bg: #0f172a;
+  --surface-card: #1e293b;
+  --surface-text: #f1f5f9;
+  --surface-muted: #94a3b8;
+  --surface-border: rgba(255, 255, 255, 0.09);
+  --surface-nav: rgba(15, 23, 42, 0.75);
+  --surface-dot: rgba(255, 255, 255, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--surface-bg);
+  color: var(--surface-text);
+}
+
+::selection {
+  background: rgba(249, 115, 22, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 8px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 1px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.25s ease;
+}
+.animate-pop-in {
+  animation: popIn 0.2s ease;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-border);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  right: 12px;
+  top: -48px;
+  z-index: 100;
+  background: var(--color-navy-700);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}
